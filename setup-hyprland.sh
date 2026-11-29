@@ -12,6 +12,13 @@ ln -sfn ~/dotfiles/hyprland.conf ~/.config/hypr/hyprland.conf
 ln -sfn ~/dotfiles/mako.conf ~/.config/mako/config
 ln -sfn ~/dotfiles/screenshot.sh ~/.local/bin/screenshot.sh
 
+# Per-machine monitor layout, if this machine has one
+if [ -f ~/dotfiles/hyprland-"$(hostname)".conf ]; then
+    ln -sfn ~/dotfiles/hyprland-"$(hostname)".conf ~/.config/hypr/host.conf
+else
+    [ -e ~/.config/hypr/host.conf ] || touch ~/.config/hypr/host.conf
+fi
+
 Hyprland --verify-config
 
 echo "Log out and pick Hyprland at the login screen."
