@@ -5,11 +5,12 @@
 set -e
 
 sudo apt install -y hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-    xwayland nemo mako-notifier mate-polkit grim slurp playerctl
+    xwayland nemo mako-notifier mate-polkit grim slurp playerctl hypridle
 
 mkdir -p ~/.config/hypr ~/.config/mako ~/.local/bin
 ln -sfn ~/dotfiles/hyprland.conf ~/.config/hypr/hyprland.conf
 ln -sfn ~/dotfiles/mako.conf ~/.config/mako/config
+ln -sfn ~/dotfiles/hypridle.conf ~/.config/hypr/hypridle.conf
 ln -sfn ~/dotfiles/screenshot.sh ~/.local/bin/screenshot.sh
 
 # Per-machine monitor layout, if this machine has one
