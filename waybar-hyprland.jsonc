@@ -23,6 +23,7 @@
         "memory",
         "temperature",
         "battery",
+        "systemd-failed-units",
         "tray",
         "custom/power"
     ],
@@ -132,6 +133,14 @@
         "format": "{percent}% \uf185",
         "scroll-step": 5,
         "tooltip": false
+    },
+    // Only appears when a system or user unit has failed; click to list them
+    "systemd-failed-units": {
+        "hide-on-ok": true,
+        "format": "\uf071 {nr_failed}",
+        "system": true,
+        "user": true,
+        "on-click": "kitty --hold sh -c 'systemctl --failed; systemctl --user --failed'"
     },
     "custom/power": {
         "format" : "⏻ ",
