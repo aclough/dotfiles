@@ -86,6 +86,8 @@
         "format-charging": "{capacity}% ",
         "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",
+        // Time left (or until full) and the rate it's draining or charging at
+        "tooltip-format": "{timeTo}\n{power:.1f} W",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
         "format-icons": ["", "", "", "", ""]
