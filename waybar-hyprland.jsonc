@@ -16,6 +16,7 @@
         "privacy",
         "idle_inhibitor",
         "pulseaudio",
+        "backlight",
         //"network",
         "power-profiles-daemon",
         "cpu",
@@ -125,6 +126,12 @@
             "default": ["", "", ""]
         },
         "on-click": "pavucontrol"
+    },
+    // Scroll over it to change the brightness.  Hidden where there's no backlight.
+    "backlight": {
+        "format": "{percent}% \uf185",
+        "scroll-step": 5,
+        "tooltip": false
     },
     "custom/power": {
         "format" : "⏻ ",
