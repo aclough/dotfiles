@@ -10,7 +10,7 @@
         "hyprland/workspaces"
     ],
     "modules-center": [
-        "clock"
+        "custom/clock"
     ],
     "modules-right": [
         "idle_inhibitor",
@@ -41,23 +41,11 @@
         "expander": true,
         "indirect": true
     },
-    "clock": {
-        // "timezone": "America/New_York",
-        "format": "{:%m-%d   %H:%M}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "calendar": {
-          "mode": "year",
-          "mode-mon-col": 3,
-          "weeks-pos": "right",
-          "on-scroll": 1,
-          "format": {
-            "months": "<span color='#69b5f7'><b>{}</b></span>",
-            "days": "<span color='#97959d'><b>{}</b></span>",
-            "weeks": "<span color='#6a686e'><b>W{}</b></span>",
-            "weekdays": "<span color='#69b5f7'><b>{}</b></span>",
-            "today": "<span color='#e5dbff' background='#2b2b2c'><b><u>{}</u></b></span>"
-          }
-        }
+    // Stands in for the clock module to get a three month calendar tooltip
+    "custom/clock": {
+        "exec": "~/dotfiles/waybar-clock.py",
+        "return-type": "json",
+        "restart-interval": 5
     },
     "cpu": {
         "format": "{usage}% ",
