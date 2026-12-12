@@ -25,7 +25,9 @@
         "custom/power"
     ],
     "hyprland/workspaces": {
-        "sort-by-number": true
+        "sort-by-number": true,
+        // The workspaces are one pool shared by every monitor, so show them all
+        "all-outputs": true
     },
     "idle_inhibitor": {
         "format": "{icon}",
