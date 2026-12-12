@@ -13,6 +13,7 @@
         "custom/clock"
     ],
     "modules-right": [
+        "privacy",
         "idle_inhibitor",
         "pulseaudio",
         //"network",
@@ -28,6 +29,15 @@
         "sort-by-number": true,
         // The workspaces are one pool shared by every monitor, so show them all
         "all-outputs": true
+    },
+    // Only appears while something is recording the microphone or the screen
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 6,
+        "modules": [
+            { "type": "screenshare" },
+            { "type": "audio-in" }
+        ]
     },
     "idle_inhibitor": {
         "format": "{icon}",
