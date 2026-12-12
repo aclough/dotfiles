@@ -13,6 +13,7 @@ ln -s ~/dotfiles/wlogout.desktop ~/.local/share/applications/wlogout.desktop
 
 mkdir -p ~/.config/waybar
 ln -s ~/dotfiles/waybar-config.jsonc ~/.config/waybar/config.jsonc
+ln -s ~/dotfiles/waybar-style.css ~/.config/waybar/style.css
 
 cargo install wpaperd
 sudo apt install -y network-manager-gnome
