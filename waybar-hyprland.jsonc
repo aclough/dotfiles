@@ -24,7 +24,7 @@
         "memory",
         "temperature",
         "battery",
-        "systemd-failed-units",
+        "custom/failed-units",
         "tray",
         "custom/power"
     ],
@@ -142,12 +142,15 @@
         "scroll-step": 5,
         "tooltip": false
     },
-    // Only appears when a system or user unit has failed; click to list them
-    "systemd-failed-units": {
-        "hide-on-ok": true,
-        "format": "\uf071 {nr_failed}",
-        "system": true,
-        "user": true,
+    // Only appears when a system or user unit has failed; click to list them.
+    // Not waybar's systemd-failed-units: that also shows for any systemd state
+    // but "running", which it reads once, and at login the system is usually
+    // still "starting", so it sat there all session reporting 0 failures.
+    "custom/failed-units": {
+        "exec": "n=$(( $(systemctl show -P NFailedUnits) + $(systemctl --user show -P NFailedUnits) )); if [ $n -gt 0 ]; then echo $n; fi",
+        "interval": 30,
+        "format": "\uf071 {}",
+        "tooltip": false,
         "on-click": "kitty --hold sh -c 'systemctl --failed; systemctl --user --failed'"
     },
     "custom/power": {

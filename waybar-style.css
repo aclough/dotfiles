@@ -96,7 +96,7 @@ button {
 #memory,
 #temperature,
 #battery,
-#systemd-failed-units,
+#custom-failed-units,
 #tray,
 #custom-power {
     padding: 0 8px;
@@ -191,7 +191,7 @@ button {
     background-color: @red;
 }
 
-#systemd-failed-units {
+#custom-failed-units {
     color: @bg;
     background-color: @red;
 }
