@@ -7,6 +7,11 @@ set -e
 sudo apt install -y hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
     xwayland nemo mako-notifier mate-polkit grim slurp playerctl hypridle
 
+# The package enables hypridle as a user service for every user, including the
+# login screen's, where it has no config and crash-loops on every boot.
+# hyprland.conf starts it instead.
+sudo systemctl --global disable hypridle.service
+
 mkdir -p ~/.config/hypr ~/.config/mako ~/.local/bin
 ln -sfn ~/dotfiles/hyprland.conf ~/.config/hypr/hyprland.conf
 ln -sfn ~/dotfiles/mako.conf ~/.config/mako/config
