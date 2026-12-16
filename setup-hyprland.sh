@@ -9,8 +9,13 @@ sudo apt install -y hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-de
 
 # The package enables hypridle as a user service for every user, including the
 # login screen's, where it has no config and crash-loops on every boot.
-# hyprland.conf starts it instead.
-sudo systemctl --global disable hypridle.service
+# hyprland.conf starts it instead.  Waybar's package does the same, and at the
+# login screen there's no layer shell for it to draw on.
+sudo systemctl --global disable hypridle.service waybar.service
+
+# The location service hangs while starting on about half of all boots and is
+# killed after 90 seconds, leaving a failed unit.  Nothing here uses location.
+sudo systemctl mask geoclue.service
 
 mkdir -p ~/.config/hypr ~/.config/mako ~/.local/bin
 ln -sfn ~/dotfiles/hyprland.conf ~/.config/hypr/hyprland.conf
