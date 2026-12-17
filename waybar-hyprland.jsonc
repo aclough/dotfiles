@@ -147,9 +147,12 @@
     // but "running", which it reads once, and at login the system is usually
     // still "starting", so it sat there all session reporting 0 failures.
     "custom/failed-units": {
-        "exec": "n=$(( $(systemctl show -P NFailedUnits) + $(systemctl --user show -P NFailedUnits) )); if [ $n -gt 0 ]; then echo $n; fi",
+        // Always prints a line, an empty one for no failures: waybar hides
+        // the module for empty text but ignores a run that prints nothing,
+        // which left the last count on the bar after the failure had cleared.
+        "exec": "n=$(( $(systemctl show -P NFailedUnits) + $(systemctl --user show -P NFailedUnits) )); if [ $n -gt 0 ]; then echo \"\uf071 $n\"; else echo; fi",
         "interval": 30,
-        "format": "\uf071 {}",
+        "format": "{}",
         "tooltip": false,
         "on-click": "kitty --hold sh -c 'systemctl --failed; systemctl --user --failed'"
     },
