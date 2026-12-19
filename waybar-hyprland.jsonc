@@ -154,7 +154,11 @@
         "interval": 30,
         "format": "{}",
         "tooltip": false,
-        "on-click": "kitty --hold sh -c 'systemctl --failed; systemctl --user --failed'"
+        // Detached with setsid: waybar waits for a custom module's click
+        // command to exit before it polls again, so the count froze while
+        // the list was open, and reloading waybar killed the window along
+        // with anything that had been started in it.
+        "on-click": "setsid -f kitty --hold sh -c 'systemctl --failed; systemctl --user --failed'"
     },
     "custom/power": {
         "format" : "⏻ ",
