@@ -5,7 +5,7 @@
 set -e
 
 sudo apt install -y hyprland hyprland-qtutils xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-    xwayland nemo mako-notifier mate-polkit grim slurp playerctl hypridle
+    xwayland nemo mako-notifier mate-polkit grim slurp playerctl hypridle papers
 
 # The package enables hypridle as a user service for every user, including the
 # login screen's, where it has no config and crash-loops on every boot.
@@ -22,6 +22,9 @@ ln -sfn ~/dotfiles/hyprland.conf ~/.config/hypr/hyprland.conf
 ln -sfn ~/dotfiles/mako.conf ~/.config/mako/config
 ln -sfn ~/dotfiles/hypridle.conf ~/.config/hypr/hypridle.conf
 ln -sfn ~/dotfiles/screenshot.sh ~/.local/bin/screenshot.sh
+
+# With no default set, PDFs open in Calibre's e-book viewer
+xdg-mime default org.gnome.Papers.desktop application/pdf
 
 # Per-machine monitor layout, if this machine has one
 if [ -f ~/dotfiles/hyprland-"$(hostname)".conf ]; then
