@@ -16,3 +16,7 @@ fish -c fish_update_completions
 tldr --update
 nvim --headless "+Lazy! update" +qa
 claude update
+# Firmware last: it can ask to reboot.  refresh is usually a no-op because
+# the fwupd-refresh timer keeps the list current, but costs nothing.
+fwupdmgr refresh
+fwupdmgr update
